@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  test:
+    image: alpine:latest
+    volumes:
+      - my-volume:/data
+    command: sh -c "echo $(date) > /data/test.txt && tail -f /dev/null"
+
+volumes:
+  my-volume:
